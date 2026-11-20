@@ -1,0 +1,222 @@
+/* 正文排版: 文章与碎念共用, 挂在 .content 上, 由 pulldown-cmark 的输出喂进来 */
+.content {
+  overflow-wrap: break-word;
+}
+
+.content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.6em;
+  margin: 1.5em 0 40px;
+  padding: 5px 0;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.content h2::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--heading-rule);
+  margin-top: 0.4em;
+}
+
+.content h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2em;
+  margin: 40px 0 30px;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.content h3::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--heading-rule);
+  margin-top: 0.35em;
+}
+
+.content p,
+.content ul,
+.content ol {
+  margin: 1em 0;
+}
+
+.content ul,
+.content ol {
+  margin: 0.6em 0 0.9em 1.2em;
+  padding-left: 1.2em;
+}
+
+.content li {
+  margin: 0.4em 0;
+  line-height: 1.65;
+}
+
+.content li + li {
+  margin-top: 0.35em;
+}
+
+.content ul li::marker {
+  color: var(--color-muted);
+  font-size: 0.75em;
+}
+
+.content ol li::marker {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.content a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.content a:hover {
+  color: var(--color-link-hover);
+}
+
+.content img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  display: block;
+  margin: 16px auto;
+  background: var(--img-bg);
+  box-shadow: var(--img-shadow);
+  transition: box-shadow 0.18s ease, transform 0.16s ease;
+}
+
+.content a:hover img {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.content blockquote {
+  background: var(--color-quote-bg);
+  border-left: 3px solid var(--blockquote-rule);
+  padding: 0.75em 1em;
+  margin: 1em 0 1.2em 0;
+  border-radius: 4px;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.content blockquote p {
+  margin: 0.55em 0;
+}
+
+.content blockquote ul,
+.content blockquote ol {
+  padding-left: 1.2em;
+  margin: 0.6em 0 0.8em 0;
+}
+
+.content pre {
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-code-border);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 0.9em;
+  line-height: 1.5;
+  margin: 1.2em 0;
+}
+
+.content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Noto Sans Mono CJK SC", "Source Han Mono SC", monospace;
+  font-size: 0.9em;
+}
+
+.content :not(pre) > code {
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-code-border);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+}
+
+.content strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2em 0;
+}
+
+.content figure {
+  margin: 16px auto;
+  text-align: center;
+}
+
+.content figure img {
+  margin: 0 auto;
+}
+
+.content figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.content table {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+.content table tr {
+  background-color: var(--table-row-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.content table tr:nth-child(2n) {
+  background-color: var(--table-row-alt-bg);
+}
+
+.content table td,
+.content table th {
+  padding: 6px 13px;
+  border: 1px solid var(--color-border);
+}
+
+@media (max-width: 860px) {
+  .content h2 {
+    font-size: clamp(1.25em, 4.2vw, 1.4em);
+  }
+  .content h3 {
+    font-size: 1.15em;
+  }
+  .content p,
+  .content ul li,
+  .content ol li {
+    font-size: 16px;
+    line-height: 1.76;
+  }
+  .content ul,
+  .content ol {
+    margin: 0.6em 0 0.9em 0;
+    padding-left: 1.4em;
+  }
+  .content blockquote {
+    padding: 0.65em 0.9em;
+  }
+  .content pre {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+  .content img {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

@@ -1,0 +1,13 @@
+<section class="toolbar">
+  <div class="tabs">
+    {% for i in toolbar_tabs %}
+      <a class="{{ 'selected' if i.2 }}" href="{{ tab_url_prefix }}{{ i.0 }}">
+        {{ i.0 }} · {{ i.1 }}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="status-line">
+  <span>{{ current_year }} · {{ current_count }} {{ count_unit }}</span>
+  <span class="status-actions">共 {{ total_count }} {{ count_unit }}</span>
+</section>

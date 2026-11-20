@@ -1,0 +1,100 @@
+{% extends "base.jinja" %}
+{% block page_css %}<link rel="stylesheet" href="/admin.css">{% endblock %}
+{% block main %}<main class="admin">
+    <div class="admin-shell">
+      <header class="admin-topbar">
+        <h1>内容管理</h1>
+        <nav class="admin-nav">
+          <a class="active" href="{{ admin_base }}">内容</a>
+          <a href="{{ admin_base }}/resources">资源</a>
+          <a href="{{ admin_base }}/settings">站点设置</a>
+        </nav>
+        <div class="admin-actions">
+          <a class="admin-btn admin-btn-primary" href="{{ admin_base }}/post/new">新建文章</a>
+          <a class="admin-btn" href="{{ admin_base }}/thinking/new">新建碎念</a>
+        </div>
+      </header>
+
+      {% if saved %}<p class="admin-banner admin-saved" role="status">已保存</p>{% endif %}
+      {% if deleted %}<p class="admin-banner admin-saved" role="status">已删除</p>{% endif %}
+
+      {% include "_archive_head.jinja" %}
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <h2>文章</h2>
+          <span class="admin-count">{{ posts | length }}</span>
+        </div>
+        {% if posts %}
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>日期</th><th>标题</th><th class="col-slug">slug</th><th class="col-actions">操作</th></tr>
+            </thead>
+            <tbody>
+              {% for p in posts %}
+              <tr>
+                <td class="admin-muted">{{ p.date }}</td>
+                <td class="col-title"><a href="{{ p.edit_url }}">{{ p.title }}</a></td>
+                <td class="admin-muted col-slug">{{ p.slug }}</td>
+                <td class="col-actions">
+                  <div class="admin-row-actions">
+                    <a class="admin-link" href="{{ p.edit_url }}">编辑</a>
+                    <form method="post" action="{{ p.delete_url }}" onsubmit="return confirm('确定删除这篇文章？此操作不可撤销。')">
+                      <button type="submit" class="admin-link admin-danger">删除</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        {% if has_posts %}
+        <p class="admin-empty">该年份暂无文章</p>
+        {% else %}
+        <p class="admin-empty">还没有文章，点击右上角「新建文章」开始。</p>
+        {% endif %}
+        {% endif %}
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <h2>碎念</h2>
+          <span class="admin-count">{{ thinkings | length }}</span>
+        </div>
+        {% if thinkings %}
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>时间</th><th>内容</th><th class="col-actions">操作</th></tr>
+            </thead>
+            <tbody>
+              {% for t in thinkings %}
+              <tr>
+                <td class="admin-muted">{{ t.date }}</td>
+                <td class="col-title"><a href="{{ t.edit_url }}">{{ t.excerpt }}</a></td>
+                <td class="col-actions">
+                  <div class="admin-row-actions">
+                    <a class="admin-link" href="{{ t.edit_url }}">编辑</a>
+                    <form method="post" action="{{ t.delete_url }}" onsubmit="return confirm('确定删除这条碎念？此操作不可撤销。')">
+                      <button type="submit" class="admin-link admin-danger">删除</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        {% if has_thinkings %}
+        <p class="admin-empty">该年份暂无碎念</p>
+        {% else %}
+        <p class="admin-empty">还没有碎念，点击右上角「新建碎念」开始。</p>
+        {% endif %}
+        {% endif %}
+      </section>
+    </div>
+  </main>{% endblock %}

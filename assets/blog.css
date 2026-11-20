@@ -26,10 +26,7 @@
   column-gap: 16px;
   align-items: center;
   padding: 15px 20px;
-  font-size: 1em;
-  border: 0;
-  margin-bottom: 0;
-  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(0, 0, 0, 0.08) 0);
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--row-line) 0);
   background-position: 8px 0;
   background-size: calc(100% - 16px) 100%;
   background-repeat: no-repeat;
@@ -42,11 +39,11 @@
 }
 
 .list-group-item:hover {
-  background-color: #f6f9ff;
+  background-color: var(--row-hover-bg);
 }
 
 .list-group-item .date {
-  color: var(--text-muted);
+  color: var(--color-muted);
   font-size: 80%;
   font-variant-numeric: tabular-nums;
 }
@@ -71,7 +68,7 @@
 }
 
 .list-group-item .word-count {
-  color: var(--text-muted);
+  color: var(--word-count-fg);
   font-size: 85%;
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -109,21 +106,5 @@
 @media (max-width: 480px) {
   .list-group-item .word-count {
     display: none;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .list-group {
-    background: var(--surface-1);
-    border-color: var(--color-border);
-  }
-  .list-group-item {
-    background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(255, 255, 255, 0.07) 0);
-  }
-  .list-group-item:hover {
-    background-color: rgba(138, 180, 248, 0.08);
-  }
-  .list-group-item .word-count {
-    color: #8b8f98;
   }
 }

@@ -1,0 +1,33 @@
+{% extends "base.jinja" %}
+{% block page_css %}<link rel="stylesheet" href="/admin.css">{% endblock %}
+{% block main %}<main class="admin">
+    <div class="admin-shell">
+      <header class="admin-topbar">
+        <h1>站点设置</h1>
+        <nav class="admin-nav">
+          <a href="{{ admin_base }}">内容</a>
+          <a href="{{ admin_base }}/resources">资源</a>
+          <a class="active" href="{{ admin_base }}/settings">站点设置</a>
+        </nav>
+      </header>
+
+      {% if error %}<p class="admin-banner admin-error" role="alert">{{ error }}</p>{% endif %}
+      {% if saved %}<p class="admin-banner admin-saved" role="status">已保存</p>{% endif %}
+
+      <form class="admin-card admin-form" method="post" action="{{ admin_base }}/settings">
+        <label class="field">站点名称
+          <input type="text" name="site_name" value="{{ site_name }}" required>
+        </label>
+        <label class="field">站点描述（用于 meta description）
+          <input type="text" name="site_description" value="{{ site_description }}">
+        </label>
+        <label class="field">站点 URL（顶栏站点名指向这里，需要 http:// 或 https://）
+          <input type="text" name="site_url" value="{{ site_url }}" placeholder="https://example.com">
+        </label>
+        <div class="admin-form-actions">
+          <button type="submit" class="admin-btn admin-btn-primary">保存设置</button>
+          <a class="admin-link" href="{{ admin_base }}">返回列表</a>
+        </div>
+      </form>
+    </div>
+  </main>{% endblock %}

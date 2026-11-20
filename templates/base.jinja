@@ -13,14 +13,51 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="manifest" href="/site.webmanifest">
+  {% raw %}
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("kblog-theme");
+        if (saved === "light" || saved === "dark") {
+          root.setAttribute("data-theme", saved);
+          root.setAttribute("data-theme-choice", saved);
+        } else {
+          root.setAttribute("data-theme-choice", "auto");
+        }
+      } catch (e) { }
+    })();
+  </script>
+  {% endraw %}
   <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/nav.css">
   {% block page_css %}{% endblock %}
+  <script src="/theme.js" defer></script>
+  <script src="/nav.js" defer></script>
 </head>
 
 <body>
   <header class="site-header">
     <a class="brand" href="{{ site_url }}">{{ brand }}</a>
-    <button class="menu-toggle">
+    <button class="theme-toggle" type="button" title="切换主题（当前：跟随系统）">
+      <svg class="icon icon-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" focusable="false">
+        <circle cx="12" cy="12" r="5"></circle>
+        <path d="M12 7a5 5 0 0 1 0 10z" fill="currentColor" stroke="none"></path>
+      </svg>
+      <svg class="icon icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" focusable="false">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path stroke-linecap="round"
+          d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"></path>
+      </svg>
+      <svg class="icon icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" stroke-linejoin="round" focusable="false">
+        <path d="M20.5 14.6A8.8 8.8 0 1 1 9.4 3.5a6.8 6.8 0 0 0 11.1 11.1z"></path>
+      </svg>
+    </button>
+    <button class="menu-toggle" type="button" title="打开菜单">
       <span class="icon-bar"></span>
       <span class="icon-bar"></span>
       <span class="icon-bar"></span>

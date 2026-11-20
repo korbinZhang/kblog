@@ -1,0 +1,43 @@
+{% extends "base.jinja" %}
+{% block page_css %}<link rel="stylesheet" href="/vditor/dist/index.css">
+<link rel="stylesheet" href="/admin.css">{% endblock %}
+{% block main %}<main class="admin">
+    <div class="admin-shell">
+      <header class="admin-topbar">
+        <h1>{{ editor_title }}</h1>
+        <nav class="admin-nav">
+          <a class="active" href="{{ admin_base }}">内容</a>
+          <a href="{{ admin_base }}/resources">资源</a>
+          <a href="{{ admin_base }}/settings">站点设置</a>
+        </nav>
+        <div class="admin-actions">
+          {% if thinking_url %}<a class="admin-btn" href="{{ thinking_url }}" target="_blank" rel="noopener">查看页面</a>{% endif %}
+        </div>
+      </header>
+
+      {% if error %}<p class="admin-banner admin-error" role="alert">{{ error }}</p>{% endif %}
+      {% if saved %}<p class="admin-banner admin-saved" role="status">已保存</p>{% endif %}
+
+      <form id="thinking-form" data-editor-form data-upload-url="{{ admin_base }}/resources" class="admin-card admin-form" method="post" action="{{ form_action }}">
+        <label class="field">时间（YYYY-MM-DD HH:MM:SS）
+          <input type="text" name="datetime" value="{{ thinking_datetime }}" required>
+        </label>
+        <div class="field">正文（Markdown / HTML）
+          <div id="editor" class="admin-editor"></div>
+        </div>
+        <input type="hidden" name="markdown" value="{{ initial_md }}">
+        <input type="hidden" name="content" value="{{ initial_html }}">
+        <div class="admin-form-actions">
+          <button type="submit" class="admin-btn admin-btn-primary">保存</button>
+          <a class="admin-link" href="{{ admin_base }}">返回列表</a>
+          {% if delete_url %}
+          <button type="submit" class="admin-link admin-danger admin-form-delete" formaction="{{ delete_url }}" formmethod="post"
+            onclick="return confirm('确定删除这条碎念？此操作不可撤销。')">删除这条碎念</button>
+          {% endif %}
+        </div>
+      </form>
+
+      <script src="/vditor/dist/index.min.js"></script>
+      <script src="/admin_editor.js"></script>
+    </div>
+  </main>{% endblock %}

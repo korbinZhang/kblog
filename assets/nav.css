@@ -1,0 +1,310 @@
+/* 站点外壳: 顶栏 chrome + 归档页的 toolbar/状态栏, 所有页面都要引 */
+:root {
+  --header-h: 54px;
+}
+
+/* 顶栏是 fixed, 正文靠这个补偿 */
+body {
+  padding-top: var(--header-h);
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  padding: 0 15px;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+}
+
+.brand,
+.brand:visited {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 15px;
+  color: var(--header-fg);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: var(--header-h);
+  text-decoration: none;
+}
+
+.brand:hover,
+.brand:focus,
+.brand:visited:hover,
+.brand:visited:focus {
+  color: var(--header-fg-hover);
+  text-decoration: none;
+}
+
+.theme-toggle,
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 34px;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid var(--toggle-border);
+  border-radius: 4px;
+  color: var(--header-fg);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle {
+  margin-left: auto;
+  margin-right: 6px;
+}
+
+/* 折叠逻辑在 nav.js: 没有 .js 类时按钮不出现, 免得点了没反应 */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus,
+.menu-toggle:hover,
+.menu-toggle:focus {
+  background-color: var(--toggle-hover-bg);
+  color: var(--header-fg-hover);
+}
+
+.menu-toggle .icon-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--toggle-bar);
+  border-radius: 1px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.theme-toggle .icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* 没写过选择就是 auto: data-theme-choice 缺省时同样走 auto 图标, 无 JS 也成立 */
+:root:not([data-theme-choice]) .icon-auto,
+:root[data-theme-choice='auto'] .icon-auto,
+:root[data-theme-choice='light'] .icon-light,
+:root[data-theme-choice='dark'] .icon-dark {
+  display: block;
+}
+
+.nav-collapse {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0 15px;
+  color: var(--header-fg);
+  line-height: calc(var(--header-h) - 2px);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+  color: var(--color-link-hover);
+  background-color: var(--nav-hover-bg);
+  text-decoration: none;
+}
+
+.nav-list li.active a {
+  color: var(--color-link);
+  background: var(--nav-active-bg);
+  border-color: var(--nav-active-border);
+  box-shadow: var(--nav-active-shadow);
+  text-decoration: none;
+}
+
+.brand:focus-visible,
+.nav-list a:focus-visible,
+.menu-toggle:focus-visible,
+.theme-toggle:focus-visible,
+.tabs a:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.toolbar {
+  margin-bottom: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs a {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--surface-1);
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.tabs a:hover {
+  background: var(--surface-2);
+  color: var(--color-link-hover);
+}
+
+.tabs a.selected {
+  border-color: var(--color-link);
+  background: var(--tab-selected-bg);
+  color: var(--color-link);
+  box-shadow: var(--shadow-card);
+}
+
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 28px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.status-actions {
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-h: 44px;
+  }
+  .site-header {
+    padding: 0 8px;
+  }
+  .brand {
+    padding: 0 10px;
+    font-size: 17px;
+  }
+  .nav-list {
+    font-size: 17px;
+  }
+  .nav-list a {
+    padding: 0 10px;
+  }
+  .theme-toggle,
+  .menu-toggle {
+    height: 38px;
+  }
+  .status-line {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+}
+
+/* 折叠断点只在有 JS 时生效: 无 JS 时导航留在顶栏里, 靠 brand 省略号挤下 */
+@media (max-width: 413px) {
+  .js .menu-toggle {
+    display: flex;
+  }
+  .js .nav-collapse {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 8px;
+    z-index: 1040;
+    margin-top: 6px;
+    padding: 6px;
+    min-width: 76px;
+    max-width: calc(100% - 16px);
+    background: var(--surface-1);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+  }
+  .js .site-header.menu-open .nav-collapse {
+    display: block;
+    animation: menu-pop 0.16s ease-out;
+  }
+  .js .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .js .nav-list a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 15px;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  /* 汉堡变叉: 三条线间距 6px = 2px 线高 + 4px gap */
+  .site-header.menu-open .icon-bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .site-header.menu-open .icon-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .site-header.menu-open .icon-bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
+
+@keyframes menu-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-collapse,
+  .nav-list a,
+  .theme-toggle,
+  .menu-toggle,
+  .menu-toggle .icon-bar {
+    animation: none;
+    transition: none;
+  }
+}

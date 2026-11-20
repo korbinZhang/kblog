@@ -1,0 +1,75 @@
+{% extends "base.jinja" %}
+{% block page_css %}<link rel="stylesheet" href="/admin.css">{% endblock %}
+{% block main %}<main class="admin">
+    <div class="admin-shell">
+      <header class="admin-topbar">
+        <h1>资源管理</h1>
+        <nav class="admin-nav">
+          <a href="{{ admin_base }}">内容</a>
+          <a class="active" href="{{ admin_base }}/resources">资源</a>
+          <a href="{{ admin_base }}/settings">站点设置</a>
+        </nav>
+      </header>
+
+      {% if uploaded %}<p class="admin-banner admin-saved" role="status">已上传</p>{% endif %}
+      {% if deleted %}<p class="admin-banner admin-saved" role="status">已删除</p>{% endif %}
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <h2>上传文件</h2>
+          <span class="admin-count">共 {{ total_count }} 个 · {{ total_size }}</span>
+        </div>
+        <form class="admin-resource-upload" data-upload-form data-upload-url="{{ admin_base }}/resources">
+          <input type="file" name="file" multiple
+            accept="image/*,.pdf,.zip,.gz,.mp3,.mp4,.webm,.wav,.ogg,.txt,.md">
+          <button type="submit" class="admin-btn admin-btn-primary">上传</button>
+          <p class="admin-upload-hint">支持图片（png / jpg / gif / webp / svg 等）与 pdf / zip / 音视频 / 文本等常见文件，单文件不超过 20MB。</p>
+        </form>
+        <p class="admin-banner admin-error" data-upload-status role="alert" hidden></p>
+      </section>
+
+      {% include "_archive_head.jinja" %}
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <h2>已上传资源</h2>
+          <span class="admin-count">{{ files | length }} 个</span>
+        </div>
+        {% if files %}
+        <div class="admin-resource-grid">
+          {% for f in files %}
+          <article class="admin-resource-card">
+            {% if f.is_image %}
+            <a class="admin-resource-thumb" href="{{ f.url }}" target="_blank" rel="noopener">
+              <img src="{{ f.url }}" alt="{{ f.name }}" loading="lazy">
+            </a>
+            {% else %}
+            <span class="admin-resource-thumb admin-resource-icon">{{ f.ext }}</span>
+            {% endif %}
+            <div class="admin-resource-meta">
+              <span class="admin-resource-name" title="{{ f.name }}">{{ f.name }}</span>
+              <span class="admin-muted">{{ f.size }} · {{ f.date }}</span>
+            </div>
+            <div class="admin-resource-actions">
+              <button type="button" class="admin-link" data-copy-url="{{ f.url }}">复制链接</button>
+              <a class="admin-link" href="{{ f.url }}" target="_blank" rel="noopener">打开</a>
+              <form method="post" action="{{ admin_base }}/resources/delete" onsubmit="return confirm('确定删除这个资源？此操作不可撤销。')">
+                <input type="hidden" name="name" value="{{ f.name }}">
+                <input type="hidden" name="year" value="{{ current_year }}">
+                <button type="submit" class="admin-link admin-danger">删除</button>
+              </form>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        {% if has_files %}
+        <p class="admin-empty">该年份暂无资源</p>
+        {% else %}
+        <p class="admin-empty">还没有上传资源，选择文件上传后会出现在这里。</p>
+        {% endif %}
+        {% endif %}
+      </section>
+    </div>
+    <script src="/admin_resources.js"></script>
+  </main>{% endblock %}
